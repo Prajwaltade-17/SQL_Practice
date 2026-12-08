@@ -1,0 +1,7 @@
+
+1. Display all products with a unit price greater than 5000.
+Ans: select product_id,product_name from products where unit_price>5000;
+
+2. Display the 5 most expensive products.
+Ans: select product_id,product_name from products order by unit_price desc limit 5;
+
