@@ -5,3 +5,9 @@ Ans: select product_id,product_name from products where unit_price>5000;
 2. Display the 5 most expensive products.
 Ans: select product_id,product_name from products order by unit_price desc limit 5;
 
+3. Find the total number of customers in each city.
+Ans: select city,count(city) from customers group by city;
+
+4. Display cities having more than 2 customers.
+Ans: select city,count(customer_id) from customers group by city having count(customer_id)>2;
+
