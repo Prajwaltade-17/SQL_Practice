@@ -11,3 +11,9 @@ Ans: select city,count(city) from customers group by city;
 4. Display cities having more than 2 customers.
 Ans: select city,count(customer_id) from customers group by city having count(customer_id)>2;
 
+5. Find the minimum, maximum, and average salary of employees.
+Ans: select min(salary) min_sal,max(salary) max_sal,avg(salary) avg_sal from employees;
+
+6. Display all distinct product categories.
+Ans: select distinct(category) from products ;
+
