@@ -17,3 +17,9 @@ Ans: select min(salary) min_sal,max(salary) max_sal,avg(salary) avg_sal from emp
 6. Display all distinct product categories.
 Ans: select distinct(category) from products ;
 
+7. Find customers whose email or phone number is NULL.
+Ans: select * from customers where email is null and phone is null;
+
+8. Display all orders placed in January 2025 with status DELIVERED.
+Ans: select order_id from orders where month(order_date)=1 and year(order_date)=2025 and order_status='DELIVERED';
+
