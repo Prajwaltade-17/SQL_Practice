@@ -29,3 +29,8 @@ Ans: select product_id,product_name,case when unit_price>10000 then 'Expensive' 
 10. Find the total quantity sold for each product.
 Ans: select product_id ,sum(quantity) total_sold_quantity from order_items group by product_id;
 
+11. Display employee names along with their department names.
+Ans: select concat(first_name,' ',last_name) name,department_name from employees e join departments d on e.department_id=d.department_id;
+
+12. Display all customers and their order IDs, including customers who have never placed an order.
+Ans: select c.customer_id,group_concat(o.order_id) order_ids from orders o right join customers c on o.customer_id=c.customer_id group by c.customer_id;
