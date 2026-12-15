@@ -34,3 +34,11 @@ Ans: select concat(first_name,' ',last_name) name,department_name from employees
 
 12. Display all customers and their order IDs, including customers who have never placed an order.
 Ans: select c.customer_id,group_concat(o.order_id) order_ids from orders o right join customers c on o.customer_id=c.customer_id group by c.customer_id;
+
+
+13. Display customer name, order ID, product name, quantity, and order date.
+Ans: select concat(c.first_name,' ',c.last_name) name ,orr.order_id,p.product_name,oi.quantity,orr.order_date from customers c join orders orr on c.customer_id=orr.customer_id join order_items oi on orr.order_id=oi.order_id join products p on p.product_id=oi.product_id;
+
+14. Calculate total revenue for each product category.
+Ans: select category,sum((o.unit_price-o.item_discount)*o.quantity) total from order_items o join products p on p.product_id=o.product_id group by category;
+
