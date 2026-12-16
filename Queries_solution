@@ -42,3 +42,10 @@ Ans: select concat(c.first_name,' ',c.last_name) name ,orr.order_id,p.product_na
 14. Calculate total revenue for each product category.
 Ans: select category,sum((o.unit_price-o.item_discount)*o.quantity) total from order_items o join products p on p.product_id=o.product_id group by category;
 
+
+15. Display each customer's total number of orders, successful payment count, and total amount paid.
+Ans: select o.customer_id,count(o.order_id),sum(p.amount) from orders o left join payments p on o.order_id=p.order_id where p.payment_status='SUCCESS' group by o.customer_id;
+
+16. Display employee names along with their manager names.
+Ans: select concat(e.first_name,' ',e.last_name),concat(m.first_name,' ',m.last_name) from employees e,employees m where e.manager_id=m.employee_id;
+
