@@ -49,3 +49,11 @@ Ans: select o.customer_id,count(o.order_id),sum(p.amount) from orders o left joi
 16. Display employee names along with their manager names.
 Ans: select concat(e.first_name,' ',e.last_name),concat(m.first_name,' ',m.last_name) from employees e,employees m where e.manager_id=m.employee_id;
 
+17. Find products whose unit price is greater than the overall average product price.
+Ans: select * from products where unit_price>(select avg(unit_price) from products);
+
+18. Find customers who have placed more orders than the average number of orders per customer.
+Ans: select customer_id from orders group by customer_id having count(order_id)>(SELECT count(order_id)/count(distinct customer_id) FROM ORDERS);
+
+
+
