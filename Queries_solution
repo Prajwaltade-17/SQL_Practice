@@ -55,5 +55,12 @@ Ans: select * from products where unit_price>(select avg(unit_price) from produc
 18. Find customers who have placed more orders than the average number of orders per customer.
 Ans: select customer_id from orders group by customer_id having count(order_id)>(SELECT count(order_id)/count(distinct customer_id) FROM ORDERS);
 
+19. Find the second-highest distinct employee salary.
+Ans: with cte as(select employee_id,salary,dense_rank()over(order by salary desc) rnk from employees)select employee_id,salary from cte where rnk=2;
+
+20. Find the top 2 most expensive products in each category.
+Ans: with cte as(select product_id,unit_price,category,dense_rank()over(partition by category order by unit_price desc) as rnk from products)select product_id,unit_price,category from cte where rnk in (1,2);
+
+
 
 
