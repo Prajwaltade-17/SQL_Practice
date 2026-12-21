@@ -67,6 +67,13 @@ Ans: select email from customers group by email having count(*)>1;
 22. Rank customers based on their total spending.
 Ans: with cte as(select customer_id,sum(amount) s from payments p join orders o on o.order_id=p.order_id and p.payment_status='SUCCESS' group by customer_id)select customer_id,rank()over(order by s desc) as rnk from cte;
 
+23. Find the delivery duration for each order.
+Ans: with logistic as(select order_id,event_time from delivery_events where event_type='DELIVERED'), ord as (select order_id,order_date from orders where order_status='Delivered')select o.order_id,timestampdiff(day,o.order_date,l.event_time) duration from logistic l join ord o on o.order_id=l.order_id;
+
+24. Display each customer's previous order date alongside their current order date.
+Ans: with cte as(select customer_id,order_date latest_order,lead(order_date,1)over(partition by customer_id order by order_date desc ) prev_order,row_number()over(partition by customer_id order by order_date desc) rnk from orders ) select customer_id,latest_order,prev_order from cte where rnk=1;
+
+
 
 
 
