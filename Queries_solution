@@ -85,6 +85,13 @@ Ans: select o.customer_id,sum(p.amount) total from orders o join payments p  on 
 28. Display the department having the highest average employee salary.
 Ans: select department_id,avg(salary) as AVG_sal from employees group by department_id order by avg(salary) desc limit 1;
 
+29. Find employees whose salary is greater than their department's average salary.
+Ans: select e.employee_id from employees e where e.salary>(select avg(m.salary) from employees m where e.department_id=m.department_id);
+
+30. Find products that have never been ordered.
+Ans: select p.product_id from products p where not exists(select 1 from order_items o where p.product_id=o.product_id);
+
+
 
 
 
