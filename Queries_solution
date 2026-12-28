@@ -91,6 +91,13 @@ Ans: select e.employee_id from employees e where e.salary>(select avg(m.salary) 
 30. Find products that have never been ordered.
 Ans: select p.product_id from products p where not exists(select 1 from order_items o where p.product_id=o.product_id);
 
+31. Find the number of orders placed in each month.
+Ans: select monthname(order_date) month,count(order_id) count_of_orders from orders group by monthname(order_date);
+
+32. Find customers who have placed at least 3 orders.
+Ans: select customer_id,count(*) count_ord from orders group by customer_id having count(*)>=3;
+
+
 
 
 
