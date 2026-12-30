@@ -103,6 +103,13 @@ Ans: select o.sales_rep_id,coalesce(sum(p.amount),0) revenue_generated from orde
 34. Find the most frequently used payment method.
 Ans: select payment_method,count(payment_method) no_of_time_used from payments group by payment_method order by count(payment_method) desc limit 1;
 
+35. Find orders where the total item value is greater than 10,000.
+Ans: select order_id,sum((unit_price-item_discount)*quantity) total from order_items group by order_id having total>10000;
+
+36. Find the third-highest distinct employee salary.
+Ans: with cte as(select employee_id,salary,dense_rank()over(order by salary desc) rnk from employees )select employee_id,salary,rnk from cte where rnk=3;
+
+
 
 
 
