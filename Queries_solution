@@ -109,6 +109,13 @@ Ans: select order_id,sum((unit_price-item_discount)*quantity) total from order_i
 36. Find the third-highest distinct employee salary.
 Ans: with cte as(select employee_id,salary,dense_rank()over(order by salary desc) rnk from employees )select employee_id,salary,rnk from cte where rnk=3;
 
+37. Find the highest-paid employee in each department.
+Ans: with cte as(select employee_id,salary,department_id,dense_rank()over(partition by department_id order by salary desc) rnk from employees )select employee_id,salary,department_id from cte where rnk=1;
+
+38. Find customers who have placed orders in at least 3 different months.
+Ans: select customer_id,count(distinct extract(year_month from order_date)) diff_month_order_count from orders group by customer_id having count(distinct extract(year_month from order_date)) >=3;
+
+
 
 
 
