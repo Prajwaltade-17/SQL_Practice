@@ -116,6 +116,11 @@ Ans: with cte as(select employee_id,salary,department_id,dense_rank()over(partit
 Ans: select customer_id,count(distinct extract(year_month from order_date)) diff_month_order_count from orders group by customer_id having count(distinct extract(year_month from order_date)) >=3;
 
 
+39. Find the percentage contribution of each product category to total revenue.
+Ans: with cte as(select p.category,sum((o.unit_price-o.item_discount)*quantity) category_sum from products p join order_items o on o.product_id=p.product_id join payments pe on pe.order_id=o.order_id where pe.payment_status='SUCCESS' group by p.category) select category,category_sum,(category_sum*100)/(select sum(category_sum) from cte) perc_contribution from cte;
+
+40. Find products whose total sales quantity is greater than the average sales quantity per product.
+Ans: with cte as(select p.product_id ,sum(p.quantity) quant from order_items p join payments o on p.order_id=o.order_id where o.payment_status='SUCCESS' group by product_id) select product_id,quant from cte where quant> (select avg(quant) from cte);
 
 
 
